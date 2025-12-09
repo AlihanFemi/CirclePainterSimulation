@@ -1,0 +1,39 @@
+﻿(a) Program structure
+
+1.File Structure
+- PainterSimulator.cs - the main program file containing the entry point and overall structure of the simulation.
+- Form1.cs - the Windows Forms file that defines the user interface for the painter simulator.
+
+(b) Evaluation questions
+
+• Is it parallelizable?
+
+Yes, each circle is independent.
+
+• How would it be partitioned?
+
+Workers can take circles dynamically (work stealing).
+
+• Are communications needed?
+
+Yes, to avoid painting the same circle twice.
+
+• Are there data dependencies?
+
+Only on “which circles are already painted”.
+
+• Are there synchronization needs?
+
+Yes, to lock/check/update painted array.
+
+• Load balancing?
+
+Yes—if each worker chooses tasks dynamically, load is balanced automatically.
+
+(c) Test results
+Config: 2500 circles, Delay N=5 mins (simulated 100ms).
+
+
+Workers: 5, Circles: 2500, Time: 405287 ms
+Workers: 20, Circles: 2500, Time: 105318 ms
+Workers: 100, Circles: 2500, Time: 57709 ms
